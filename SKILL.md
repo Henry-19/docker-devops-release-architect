@@ -5,15 +5,29 @@ description: >-
   Dockerfiles, non-root hardening, Compose stacks, GitHub Actions, and rollback-ready
   deployments. Use when containerizing an app, setting up CI/CD, or planning a safe
   release/rollback.
+license: MIT
+compatibility: Multi-language backend/systems repositories (TypeScript, Python, Rust, Go, SQL)
+metadata:
+  author: Henry
+  version: "1.1.0"
+  category: systems-and-backend
+allowed-tools: read_file write_file edit_file run_command
 ---
 
 # Docker, DevOps & Safe Release Architect (SKILL.md)
 
+## Overview
+
 Engineers lean, reproducible, security-hardened container builds and automated CI/CD release pipelines with fast layer caching, deterministic health checks, and instant rollback paths.
 
----
+## When to Use
 
-## 1. Core Operating Philosophy (5 Laws of Production DevOps)
+- **Use when:** When containerizing an app, setting up CI/CD, or planning a safe release/rollback.
+- **NOT for:** Unrelated one-off queries that require no structured workflow.
+
+## Core Process
+
+### 1. Core Operating Philosophy (5 Laws of Production DevOps)
 
 1. **Minimal Multi-Stage Images:** Separate build toolchains from runtime images (distroless, `alpine`, or `slim`) to substantially reduce image size (benchmark-dependent) and shrink CVE surface.
 2. **Non-Root & Least-Privilege by Default:** Never run application processes as `root` inside containers; drop unused Linux capabilities and pin base image versions/digests.
@@ -23,7 +37,7 @@ Engineers lean, reproducible, security-hardened container builds and automated C
 
 ---
 
-## 2. Four-Gate DevOps & Release Pipeline
+### 2. Four-Gate DevOps & Release Pipeline
 
 ```text
 [Application Codebase]
@@ -51,7 +65,7 @@ Engineers lean, reproducible, security-hardened container builds and automated C
 
 ---
 
-## 3. Production Standards
+### 3. Production Standards
 
 ### 3.1 Dockerfile Best Practices
 - Always create a strict `.dockerignore` excluding `.git`, `node_modules`, `.venv`, `target`, `.env*`, and test artifacts.
@@ -85,3 +99,4 @@ Engineers lean, reproducible, security-hardened container builds and automated C
 ## Verification
 
 See `checklists/release-readiness-audit.md` before deploying; verify `docker build` + `trivy image` pass with zero Critical/High unpatched CVEs.
+- [ ] Scenarios in [eval-cases.md](references/eval-cases.md) pass RED -> GREEN checks.

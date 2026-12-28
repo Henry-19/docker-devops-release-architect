@@ -1,10 +1,6 @@
 ---
 name: docker-devops-release-architect
-description: >-
-  Production containerization, CI/CD, and release architecture: minimal multi-stage
-  Dockerfiles, non-root hardening, Compose stacks, GitHub Actions, and rollback-ready
-  deployments. Use when containerizing an app, setting up CI/CD, or planning a safe
-  release/rollback.
+description: Builds minimal multi-stage non-root Dockerfiles, Compose stacks, CI/CD, and rollback deploys. Use when containerizing apps or setting up CI/CD.
 license: MIT
 compatibility: Multi-language backend/systems repositories (TypeScript, Python, Rust, Go, SQL)
 metadata:
@@ -14,8 +10,7 @@ metadata:
 allowed-tools: read_file write_file edit_file run_command
 ---
 
-# Docker, DevOps & Safe Release Architect (SKILL.md)
-
+# Docker, DevOps & Safe Release Architect
 ## Overview
 
 Engineers lean, reproducible, security-hardened container builds and automated CI/CD release pipelines with fast layer caching, deterministic health checks, and instant rollback paths.
@@ -35,35 +30,17 @@ Engineers lean, reproducible, security-hardened container builds and automated C
 4. **Immutable Artifacts & Zero Secrets in Layers:** Build once, promote across environments via runtime env vars/secrets — never bake `.env` or API keys into `Dockerfile` `ENV`/`ARG` or image layers.
 5. **Healthchecks & Instant Rollback:** Every service must expose a real `/health` readiness probe, graceful `SIGTERM` shutdown, and a documented one-command rollback path.
 
----
-
 ### 2. Four-Gate DevOps & Release Pipeline
 
-```text
-[Application Codebase]
-         │
-         ▼
-┌────────────────────────────────────────────────────────┐
-│ Gate 1: Container & Build Hygiene                      │ ── .dockerignore, multi-stage Dockerfile, non-root USER
-└────────────────────────────────────────────────────────┘
-         │
-         ▼
-┌────────────────────────────────────────────────────────┐
-│ Gate 2: Local Compose & Health Verification            │ ── docker compose up, healthcheck, Trivy image scan
-└────────────────────────────────────────────────────────┘
-         │
-         ▼
-┌────────────────────────────────────────────────────────┐
-│ Gate 3: CI/CD Pipeline (GitHub Actions)                │ ── Lint/Test/Build matrix, cache, SARIF/Trivy gate
-└────────────────────────────────────────────────────────┘
-         │
-         ▼
-┌────────────────────────────────────────────────────────┐
-│ Gate 4: Safe Release & Rollback Runbook                │ ── Tagged artifact, migration order, rollback verified
-└────────────────────────────────────────────────────────┘
-```
-
----
+- [Application Codebase]
+- ▼
+- Gate 1: Container & Build Hygiene | .dockerignore, multi-stage Dockerfile, non-root USER
+- ▼
+- Gate 2: Local Compose & Health Verification | docker compose up, healthcheck, Trivy image scan
+- ▼
+- Gate 3: CI/CD Pipeline (GitHub Actions) | Lint/Test/Build matrix, cache, SARIF/Trivy gate
+- ▼
+- Gate 4: Safe Release & Rollback Runbook | Tagged artifact, migration order, rollback verified
 
 ### 3. Production Standards
 
